@@ -49,19 +49,10 @@ Replace `<YOUR_DATADOG_API_KEY>` with your real Datadog API key.
 
 ## ⚙️ Step 4: Install the Datadog Agent via Helm
 
+- ✅ The Datadog Agent is a lightweight daemon that runs on each node in your cluster. Its main job is to collect and report metrics, logs, traces, and other telemetry data to Datadog.
+- ✅ Without the Datadog Agent, your EKS cluster and apps remain invisible to Datadog — no metrics, no logs, no APM, no monitoring.
 ```bash
-helm install datadog-agent datadog/datadog \
-  --set datadog.apiKeyExistingSecret=datadog-secret \
-  --set datadog.site='datadoghq.com' \
-  --set daemonset.useHostNetwork=true \
-  --set datadog.logs.enabled=true \
-  --set datadog.apm.enabled=true \
-  --set datadog.processAgent.enabled=true \
-  --set datadog.kubeStateMetricsEnabled=true \
-  --set datadog.leaderElection=true \
-  --set clusterAgent.enabled=true \
-  --set clusterAgent.metricsProvider.enabled=true \
-  --namespace datadog
+helm install datadog-agent datadog/datadog -f https://raw.githubusercontent.com/harishgorla5/datadog/refs/heads/main/datadog-default.yaml --namespace default
 ```
 
 ---
