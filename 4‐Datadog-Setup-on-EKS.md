@@ -27,10 +27,10 @@ helm repo update
 
 ---
 
-## 🗂️ Step 2: Create the Namespace (optional)
+## 🗂️ Step 2: Create the Namespace (optional) 
 
 ```bash
-kubectl create namespace datadog
+kubectl create namespace <datadog>
 ```
 
 ---
@@ -40,7 +40,7 @@ kubectl create namespace datadog
 ```bash
 kubectl create secret generic datadog-secret \
   --from-literal api-key=<YOUR_DATADOG_API_KEY> \
-  --namespace datadog
+  --namespace default
 ```
 
 Replace `<YOUR_DATADOG_API_KEY>` with your real Datadog API key.
@@ -61,13 +61,12 @@ helm install datadog-agent datadog/datadog -f https://raw.githubusercontent.com/
 ## ✅ Step 5: Verify the Installation
 
 ```bash
-kubectl get pods -n datadog
+kubectl get pods -n default
 ```
 
 You should see pods like:
 
-- `datadog-agent-xxxx`
-- `datadog-cluster-agent-xxxx`
+ ![image](https://github.com/user-attachments/assets/c619c517-5f66-4d58-8f4e-01bf1c529351)
 
 ---
 
