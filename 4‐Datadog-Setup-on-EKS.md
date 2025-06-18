@@ -107,7 +107,7 @@ kubectl exec -it <datadog-agent-pod> -- agent status
 
 ---
 
-## 📊 Step 7: Alert Setup 
+## 📊 Step 8: Alert Setup 
 
 1. Go back to **Monitors → New Monitor → Logs**.
 2. Define the **Search Query**
@@ -135,6 +135,11 @@ Timestamp: {{timestamp}}
 5. Save the Monitor
  * Give it a name like: **NGINX 404 Error Monitor - project4**
  * Set priority and tags (e.g., project4, nginx, log-alerts)
+6. Below are the references 
+![image](https://github.com/user-attachments/assets/714579ac-b4d6-4817-aeef-8d22cdea16c4)
+
+![image](https://github.com/user-attachments/assets/e5704639-95f3-49aa-8ae4-599786aea48d)
+
 ---
 
 ## 🧹 Uninstall Datadog from EKS
