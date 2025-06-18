@@ -4,7 +4,8 @@
 This guide walks you through the **step-by-step setup** of **Datadog** monitoring on an **Amazon EKS** cluster using the **Datadog Helm chart**.
 
 ---
-
+## Fallow the below to setup EKS 
+[EKS Setup](https://github.com/harishgorla5/Project04/wiki/05_EKS-Setup)
 ## 🧰 Prerequisites
 
 Before you begin, make sure you have:
