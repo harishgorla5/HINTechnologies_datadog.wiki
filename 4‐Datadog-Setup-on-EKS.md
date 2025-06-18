@@ -1,0 +1,133 @@
+
+# 🐶 Datadog Setup on Amazon EKS (Elastic Kubernetes Service)
+
+This guide walks you through the **step-by-step setup** of **Datadog** monitoring on an **Amazon EKS** cluster using the **Datadog Helm chart**.
+
+---
+
+## 🧰 Prerequisites
+
+Before you begin, make sure you have:
+
+- ✅ An EKS Cluster running (1+ master & worker nodes)
+- ✅ `kubectl` configured to access your EKS cluster
+- ✅ Helm v3+ installed
+- ✅ A [Datadog API Key](https://app.datadoghq.com/organization-settings/api-keys)
+- ✅ Access to create namespaces and install charts in your cluster
+
+---
+
+## 📦 Step 1: Add the Datadog Helm Repository
+
+```bash
+helm repo add datadog https://helm.datadoghq.com
+helm repo update
+```
+
+---
+
+## 🗂️ Step 2: Create the Namespace (optional)
+
+```bash
+kubectl create namespace datadog
+```
+
+---
+
+## 🔐 Step 3: Create a Kubernetes Secret for the API Key
+
+```bash
+kubectl create secret generic datadog-secret \
+  --from-literal api-key=<YOUR_DATADOG_API_KEY> \
+  --namespace datadog
+```
+
+Replace `<YOUR_DATADOG_API_KEY>` with your real Datadog API key.
+
+---
+
+## ⚙️ Step 4: Install the Datadog Agent via Helm
+
+```bash
+helm install datadog-agent datadog/datadog \
+  --set datadog.apiKeyExistingSecret=datadog-secret \
+  --set datadog.site='datadoghq.com' \
+  --set daemonset.useHostNetwork=true \
+  --set datadog.logs.enabled=true \
+  --set datadog.apm.enabled=true \
+  --set datadog.processAgent.enabled=true \
+  --set datadog.kubeStateMetricsEnabled=true \
+  --set datadog.leaderElection=true \
+  --set clusterAgent.enabled=true \
+  --set clusterAgent.metricsProvider.enabled=true \
+  --namespace datadog
+```
+
+---
+
+## ✅ Step 5: Verify the Installation
+
+```bash
+kubectl get pods -n datadog
+```
+
+You should see pods like:
+
+- `datadog-agent-xxxx`
+- `datadog-cluster-agent-xxxx`
+
+---
+
+## 🔍 Step 6: Check Logs & Status
+
+```bash
+kubectl logs -n datadog -l app=datadog-agent
+kubectl exec -it <datadog-agent-pod> -n datadog -- agent status
+```
+
+---
+
+## 📊 Step 7: View Metrics in Datadog
+
+1. Go to [Datadog UI](https://app.datadoghq.com/)
+2. Navigate to:
+   - **Infrastructure → Containers**
+   - **Kubernetes → Cluster Explorer**
+   - **APM → Services**
+   - **Logs → Live Tail**
+
+---
+
+## 🧪 Optional Configurations
+
+- Enable **Auto-discovery** for containers:
+```yaml
+--set datadog.confd.useConfigMap=true
+```
+
+- Customize tags:
+```yaml
+--set datadog.tags="{env:prod,team:devops}"
+```
+
+- Enable additional logging levels for troubleshooting:
+```yaml
+--set datadog.logLevel=DEBUG
+```
+
+---
+
+## 🧹 Uninstall Datadog from EKS
+
+```bash
+helm uninstall datadog-agent -n datadog
+kubectl delete namespace datadog
+```
+
+---
+
+## 📎 Resources
+
+- [Official Helm Chart Docs](https://github.com/DataDog/helm-charts)
+- [EKS Setup Guide (AWS)](https://docs.aws.amazon.com/eks/)
+- [Datadog Kubernetes Integration](https://docs.datadoghq.com/containers/kubernetes/)
